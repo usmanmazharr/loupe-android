@@ -1,6 +1,7 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("maven-publish")
 }
 
 android {
@@ -71,4 +72,43 @@ dependencies {
     // Testing
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+
+                groupId = "com.github.usmanmazharr"
+                artifactId = "loupe-android"
+                version = "1.0.1"
+
+                pom {
+                    name.set("Loupe Android")
+                    description.set("In-app debugging SDK for Android — network inspector, request composer, console logs, analytics events, and insights dashboard")
+                    url.set("https://github.com/usmanmazharr/loupe-android")
+
+                    licenses {
+                        license {
+                            name.set("MIT License")
+                            url.set("https://opensource.org/licenses/MIT")
+                        }
+                    }
+
+                    developers {
+                        developer {
+                            id.set("usmanmazharr")
+                            name.set("Muhammad Usman")
+                        }
+                    }
+
+                    scm {
+                        url.set("https://github.com/usmanmazharr/loupe-android")
+                        connection.set("scm:git:git://github.com/usmanmazharr/loupe-android.git")
+                    }
+                }
+            }
+        }
+    }
 }

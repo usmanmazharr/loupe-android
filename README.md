@@ -21,15 +21,27 @@ Feature parity with [Loupe for iOS](https://github.com/nickthedick11/loupe).
 
 ### 1. Add the dependency
 
-```kotlin
-// settings.gradle.kts
-include(":loupe")
+Add JitPack to your project-level `settings.gradle.kts`:
 
-// app/build.gradle.kts
-dependencies {
-    debugImplementation(project(":loupe"))
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
 }
 ```
+
+Then add Loupe to your app-level `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    debugImplementation("com.github.usmanmazharr:loupe-android:1.0.1")
+}
+```
+
+[![](https://jitpack.io/v/usmanmazharr/loupe-android.svg)](https://jitpack.io/#usmanmazharr/loupe-android)
 
 ### 2. Initialize in your Application class
 
