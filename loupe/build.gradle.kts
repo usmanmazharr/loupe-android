@@ -82,7 +82,7 @@ afterEvaluate {
 
                 groupId = "com.github.usmanmazharr"
                 artifactId = "loupe-android"
-                version = "1.0.1"
+                version = "1.0.2"
 
                 pom {
                     name.set("Loupe Android")

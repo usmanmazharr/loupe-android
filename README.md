@@ -37,7 +37,7 @@ Then add Loupe to your app-level `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    debugImplementation("com.github.usmanmazharr:loupe-android:1.0.1")
+    debugImplementation("com.github.usmanmazharr:loupe-android:1.0.2")
 }
 ```
 
